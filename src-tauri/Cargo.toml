@@ -1,0 +1,22 @@
+[package]
+name = "green-st"
+version = "0.1.0"
+description = "Consulta jogos na Steam e baixa manifestos do HubCap"
+authors = ["Ronaldo"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["fs", "io-util"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+futures-util = "0.3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+opt-level = "s"
+strip = true

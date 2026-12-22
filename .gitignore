@@ -1,0 +1,13 @@
+# Dependências
+node_modules/
+
+# Build Rust
+src-tauri/target/
+src-tauri/gen/
+
+# Saída do build Docker
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db

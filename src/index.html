@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green-ST</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>Green-ST</h1>
+          <p>Steam Store + HubCap Manifests</p>
+        </div>
+      </div>
+      <button id="btn-settings" class="btn ghost" title="Configurações">
+        ⚙ Configurações <span id="key-badge" class="badge off">sem chave</span>
+      </button>
+    </header>
+
+    <section id="settings-panel" class="settings hidden">
+      <div class="settings-grid">
+        <div>
+          <label for="api-key">API key do HubCap</label>
+          <div class="key-row">
+            <input id="api-key" type="password" placeholder="smm_..." autocomplete="off" spellcheck="false" />
+            <button id="btn-toggle-key" class="btn ghost small" type="button">mostrar</button>
+          </div>
+          <div class="row">
+            <button id="btn-save-key" class="btn primary" type="button">Salvar chave</button>
+            <button id="btn-clear-key" class="btn danger-ghost" type="button">Remover</button>
+          </div>
+          <p id="key-status" class="muted small"></p>
+        </div>
+        <div class="paths">
+          <div><span class="muted">Banco SQLite:</span> <code id="db-path">—</code></div>
+          <div><span class="muted">Pasta de manifestos:</span> <code id="download-dir">—</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search">
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="Buscar jogo na Steam (ex.: Cyberpunk 2077, FEZ, Hollow Knight)" autocomplete="off" />
+        <button id="btn-search" class="btn primary" type="button">Buscar</button>
+      </div>
+      <div id="search-status" class="muted small"></div>
+    </section>
+
+    <main class="content">
+      <aside class="results-pane">
+        <div class="pane-title">Resultados <span id="results-count" class="muted"></span></div>
+        <div id="results" class="results"></div>
+      </aside>
+
+      <section class="detail-pane">
+        <div id="empty-state" class="empty">
+          <div class="empty-icon">🎮</div>
+          <h2>Busque um jogo para começar</h2>
+          <p class="muted">Os dados vêm da API pública da Steam; os manifestos são baixados do HubCap com sua API key.</p>
+        </div>
+
+        <div id="game-detail" class="detail hidden">
+          <img id="game-header" class="game-header" alt="" />
+          <div class="detail-body">
+            <div class="detail-head">
+              <div>
+                <h2 id="game-name"></h2>
+                <div class="meta">
+                  <span id="game-appid" class="chip"></span>
+                  <span id="game-type" class="chip"></span>
+                  <span id="game-release" class="chip"></span>
+                  <span id="game-price" class="chip price"></span>
+                </div>
+              </div>
+            </div>
+            <p id="game-short" class="short"></p>
+            <div id="game-description" class="description"></div>
+            <div class="facts">
+              <div><b>Desenvolvedoras:</b> <span id="game-dev"></span></div>
+              <div><b>Publicadoras:</b> <span id="game-pub"></span></div>
+              <div><b>Gêneros:</b> <span id="game-genres"></span></div>
+              <div><b>Plataformas:</b> <span id="game-platforms"></span></div>
+            </div>
+
+            <div class="hubcap">
+              <div class="hubcap-head">
+                <h3>HubCap Manifest</h3>
+                <span class="muted small">/api/v1/status/{appid} · /api/v1/manifest/{appid}</span>
+              </div>
+              <div class="row">
+                <button id="btn-status" class="btn ghost" type="button">Verificar status</button>
+                <button id="btn-download" class="btn primary" type="button">Baixar manifesto (.zip)</button>
+              </div>
+              <div id="hubcap-message" class="message hidden"></div>
+              <div id="progress-wrap" class="progress-wrap hidden">
+                <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+                <div id="progress-text" class="muted small"></div>
+              </div>
+              <pre id="hubcap-output" class="output hidden"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="main.js"></script>
+</body>
+</html>
